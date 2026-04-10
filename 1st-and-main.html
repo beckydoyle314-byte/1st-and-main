@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1st &amp; Main Project Guidance — City of Longmont</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --lm-blue: #1a4e8c;
+    --lm-blue-dark: #123a6a;
+    --lm-blue-light: #e8f0f9;
+    --lm-blue-mid: #2d6ab4;
+    --lm-gold: #c8a84b;
+    --lm-gold-light: #f5edda;
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --border-light: rgba(0,0,0,0.06);
+    --text: #1a1a2e;
+    --text-secondary: #5a6a7a;
+    --text-muted: #8a9aaa;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+    --radius: 10px;
+    --radius-sm: 6px;
+  }
+
+  html, body {
+    height: 100%;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+
+  /* ── Layout ── */
+  #shell {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 860px;
+    margin: 0 auto;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+
+  /* ── Header ── */
+  #header {
+    background: var(--lm-blue);
+    padding: 0;
+    flex-shrink: 0;
+  }
+  #header-inner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px 24px 16px;
+  }
+  #logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  #logo-mark {
+    width: 46px;
+    height: 46px;
+    background: var(--lm-gold);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  #logo-mark svg { width: 26px; height: 26px; }
+  #city-lockup {
+    border-left: 1px solid rgba(255,255,255,0.25);
+    padding-left: 12px;
+  }
+  #city-lockup .city { font-family: 'Arial Narrow', Arial, sans-serif; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); }
+  #city-lockup .dept { font-family: 'Arial Narrow', Arial, sans-serif; font-size: 12px; letter-spacing: 0.06em; color: rgba(255,255,255,0.85); }
+
+  #title-block { flex: 1; }
+  #title-block h1 { font-size: 20px; font-weight: normal; color: #fff; letter-spacing: -0.01em; line-height: 1.2; }
+  #title-block p { font-family: 'Arial Narrow', Arial, sans-serif; font-size: 12px; color: rgba(255,255,255,0.55); margin-top: 3px; letter-spacing: 0.04em; }
+
+  #api-badge {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #api-badge.live { border-color: rgba(100,220,140,0.5); color: rgba(100,220,140,0.9); }
+  #api-badge.live::before { content: '● '; font-size: 8px; }
+
+  /* ── Doc bar ── */
+  #doc-bar {
+    background: var(--lm-blue-dark);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  #doc-bar-label {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: rgba(255,255,255,0.4);
+    flex-shrink: 0;
+    margin-right: 4px;
+  }
+  .doc-pill {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.08);
+    border: 0.5px solid rgba(255,255,255,0.18);
+    border-radius: 20px;
+    padding: 3px 10px;
+    white-space: nowrap;
+  }
+  #doc-count {
+    margin-left: auto;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: rgba(255,255,255,0.35);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ── API key banner ── */
+  #key-banner {
+    background: var(--lm-gold-light);
+    border-bottom: 1px solid rgba(200,168,75,0.3);
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+  #key-banner p { font-family: Arial, sans-serif; font-size: 13px; color: #6b5200; flex: 1; }
+  #key-banner p strong { font-weight: 600; }
+  #key-input-wrap { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+  #key-input {
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    padding: 6px 10px;
+    border: 1px solid rgba(200,168,75,0.5);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    color: var(--text);
+    width: 260px;
+    outline: none;
+  }
+  #key-input:focus { border-color: var(--lm-blue); box-shadow: 0 0 0 2px rgba(26,78,140,0.15); }
+  #key-save-btn {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 14px;
+    background: var(--lm-blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  #key-save-btn:hover { background: var(--lm-blue-mid); }
+
+  /* ── Messages ── */
+  #messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: var(--bg);
+  }
+
+  /* Welcome card */
+  #welcome {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  #welcome h2 { font-size: 18px; font-weight: normal; color: var(--lm-blue); margin-bottom: 8px; }
+  #welcome p { font-family: Arial, sans-serif; font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+  #welcome-divider { border: none; border-top: 1px solid var(--border-light); margin: 16px 0; }
+  #suggestions-label { font-family: Arial, sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-muted); margin-bottom: 10px; }
+  #suggestions { display: flex; flex-wrap: wrap; gap: 8px; }
+  .suggestion {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--lm-blue);
+    background: var(--lm-blue-light);
+    border: 1px solid rgba(26,78,140,0.18);
+    border-radius: 20px;
+    padding: 6px 14px;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s;
+    text-align: left;
+  }
+  .suggestion:hover { background: #d4e4f4; border-color: rgba(26,78,140,0.35); }
+
+  /* Message rows */
+  .msg { display: flex; flex-direction: column; gap: 10px; }
+  .msg.user { align-items: flex-end; }
+  .msg.assistant { align-items: flex-start; }
+
+  .bubble {
+    max-width: 78%;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+  .msg.user .bubble {
+    background: var(--lm-blue);
+    color: #fff;
+    border-bottom-right-radius: 3px;
+  }
+  .msg.assistant .bubble {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    color: var(--text);
+    border-bottom-left-radius: 3px;
+    box-shadow: var(--shadow-sm);
+    max-width: 92%;
+  }
+
+  /* Citations */
+  .citations { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  .citation {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-left: 3px solid var(--lm-blue);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    box-shadow: var(--shadow-sm);
+  }
+  .citation-source {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--lm-blue);
+    margin-bottom: 5px;
+  }
+  .citation-section {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+  }
+  .citation-text {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.55;
+    border-top: 1px solid var(--border-light);
+    padding-top: 6px;
+    margin-top: 2px;
+  }
+  .citation-page {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-align: right;
+  }
+
+  .no-match {
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-left: 3px solid var(--lm-gold);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 10px 14px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* Thinking indicator */
+  .thinking {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius);
+    border-bottom-left-radius: 3px;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: var(--text-muted);
+    box-shadow: var(--shadow-sm);
+  }
+  .dots span {
+    display: inline-block;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--lm-blue);
+    opacity: 0.4;
+    animation: dot 1.2s infinite;
+  }
+  .dots span:nth-child(2) { animation-delay: .2s; }
+  .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes dot {
+    0%,80%,100% { opacity: 0.4; transform: scale(1); }
+    40% { opacity: 1; transform: scale(1.3); }
+  }
+
+  /* ── Input area ── */
+  #input-area {
+    padding: 16px 24px;
+    background: var(--surface);
+    border-top: 1px solid var(--border-light);
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+    flex-shrink: 0;
+  }
+  #q-input {
+    flex: 1;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    resize: none;
+    min-height: 42px;
+    max-height: 120px;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  #q-input:focus {
+    border-color: var(--lm-blue);
+    box-shadow: 0 0 0 3px rgba(26,78,140,0.1);
+    background: #fff;
+  }
+  #q-input::placeholder { color: var(--text-muted); }
+  #send-btn {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 10px 22px;
+    background: var(--lm-blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s, opacity 0.15s;
+    letter-spacing: 0.02em;
+  }
+  #send-btn:hover { background: var(--lm-blue-mid); }
+  #send-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* ── Footer ── */
+  #footer {
+    background: var(--surface);
+    border-top: 1px solid var(--border-light);
+    padding: 8px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+  #footer p {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  #footer a { color: var(--lm-blue); text-decoration: none; }
+  #footer a:hover { text-decoration: underline; }
+
+  /* Scrollbar styling */
+  #messages::-webkit-scrollbar { width: 6px; }
+  #messages::-webkit-scrollbar-track { background: transparent; }
+  #messages::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 3px; }
+
+  @media (max-width: 600px) {
+    #header-inner { padding: 14px 16px; }
+    #doc-bar { padding: 8px 16px; }
+    #messages { padding: 16px; }
+    #input-area { padding: 12px 16px; }
+    #footer { padding: 8px 16px; }
+    #api-key-banner { padding: 12px 16px; }
+    #key-input { width: 180px; }
+    .bubble { max-width: 92%; }
+  }
+</style>
+</head>
+<body>
+<div id="shell">
+
+  <!-- Header -->
+  <div id="header">
+    <div id="header-inner">
+      <div id="logo-wrap">
+        <div id="logo-mark">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" stroke="#1a4e8c" stroke-width="1.5" fill="white"/>
+            <path d="M9 22V12h6v10" stroke="#1a4e8c" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div id="city-lockup">
+          <div class="city">City of Longmont</div>
+          <div class="dept">Development Services</div>
+        </div>
+      </div>
+      <div id="title-block">
+        <h1>1st &amp; Main Project Guidance</h1>
+        <p>Development Standards &amp; Agreement Reference</p>
+      </div>
+      <div id="api-badge">DEMO MODE</div>
+    </div>
+  </div>
+
+  <!-- Doc bar -->
+  <div id="doc-bar">
+    <span id="doc-bar-label">Indexed:</span>
+    <span class="doc-pill">Design Standards</span>
+    <span class="doc-pill">Development Agreement</span>
+    <span class="doc-pill">Unified Development Code</span>
+    <span class="doc-pill">Public Improvement Standards</span>
+    <span id="doc-count">4 documents &bull; 9 sections</span>
+  </div>
+
+  <!-- API key banner -->
+  <div id="key-banner">
+    <p><strong>API key required.</strong> Enter your Anthropic API key to activate the guidance engine. The key is stored only in your browser session.</p>
+    <div id="key-input-wrap">
+      <input type="password" id="key-input" placeholder="sk-ant-…" autocomplete="off" />
+      <button id="key-save-btn" onclick="saveKey()">Connect</button>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div id="messages">
+    <div id="welcome">
+      <h2>Welcome to 1st &amp; Main Project Guidance</h2>
+      <p>Ask a question in plain language about what's permitted, required, or restricted under the project's governing documents. Every answer cites the specific document section it draws from.</p>
+      <hr id="welcome-divider">
+      <div id="suggestions-label">Common questions</div>
+      <div id="suggestions">
+        <button class="suggestion" onclick="ask('What are the setback requirements for commercial buildings?')">Setbacks for commercial buildings</button>
+        <button class="suggestion" onclick="ask('What exterior materials are approved or prohibited?')">Approved exterior materials</button>
+        <button class="suggestion" onclick="ask('What is the maximum building height allowed?')">Maximum building height</button>
+        <button class="suggestion" onclick="ask('What are the stormwater management requirements?')">Stormwater requirements</button>
+        <button class="suggestion" onclick="ask('What are the parking requirements in the overlay district?')">Parking requirements</button>
+        <button class="suggestion" onclick="ask('What are the affordable housing obligations?')">Affordable housing obligations</button>
+        <button class="suggestion" onclick="ask('What street trees are required and at what spacing?')">Street tree requirements</button>
+        <button class="suggestion" onclick="ask('What are the public art contribution requirements?')">Public art contribution</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div id="input-area">
+    <textarea id="q-input" placeholder="Ask about code, design standards, or development agreement requirements…" rows="1"
+      onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+    <button id="send-btn" onclick="sendQuestion()">Ask</button>
+  </div>
+
+  <!-- Footer -->
+  <div id="footer">
+    <p>Answers are drawn only from indexed governing documents. Verify critical decisions with your project team.</p>
+    <p>City of Longmont &bull; <a href="https://longmontcolorado.gov" target="_blank">longmontcolorado.gov</a></p>
+  </div>
+
+</div>
+
+<script>
+// ── Document store ──────────────────────────────────────────────────────────
+// TO ADD DOCUMENTS: Add objects to this array following the same structure.
+// Each chunk should be 200-400 words. Include doc name, section, and page.
+// When you connect a vector DB, replace the retrieve() function below —
+// the rest of the UI does not need to change.
+
+const DOCS = [
+  {
+    id: "ds-001",
+    source: "Design Standards",
+    section: "Section 4.2 — Building Setbacks",
+    page: 14,
+    text: "All commercial structures within the 1st & Main corridor shall maintain a minimum front setback of 10 feet from the right-of-way line. Corner lots require a minimum 8-foot setback on both street frontages. Mechanical equipment and accessory structures are subject to an additional 5-foot setback from any property line abutting a residential zone."
+  },
+  {
+    id: "ds-002",
+    source: "Design Standards",
+    section: "Section 6.1 — Exterior Materials",
+    page: 22,
+    text: "Approved primary cladding materials include brick, stone, glass, and fiber cement panels with a smooth or light texture finish. Vinyl siding, EIFS (synthetic stucco), and corrugated metal panels are prohibited as primary exterior materials. Secondary accent materials may include weathering steel (Corten), pre-finished aluminum, and composite wood panels not exceeding 30% of any facade elevation."
+  },
+  {
+    id: "ds-003",
+    source: "Design Standards",
+    section: "Section 6.4 — Fenestration",
+    page: 25,
+    text: "Ground-floor facades facing a public street or plaza must achieve a minimum glazing ratio of 60% between finished floor and 10 feet above grade. Spandrel glass and mirrored or highly reflective glazing are prohibited. Fritted or patterned glass may be used provided visible light transmittance (VLT) is not less than 40%."
+  },
+  {
+    id: "udc-001",
+    source: "Unified Development Code",
+    section: "Article 5, §5.3.2 — Building Height",
+    page: 87,
+    text: "Maximum building height within the 1st & Main Mixed-Use Overlay District is 65 feet, measured from average finished grade to the highest point of the primary roof structure. Rooftop mechanical equipment, elevator penthouses, and parapet walls not exceeding 4 feet are exempt from the height limit. Buildings exceeding 45 feet shall provide a stepback of not less than 10 feet along any facade fronting a public street above the 4th story."
+  },
+  {
+    id: "udc-002",
+    source: "Unified Development Code",
+    section: "Article 8, §8.1 — Parking Requirements",
+    page: 134,
+    text: "Within the 1st & Main Mixed-Use Overlay District, minimum off-street parking is reduced by 25% from base UDC requirements. Structured parking is permitted by right. Surface parking lots shall not be located between a building's primary entrance and the street. A minimum of 5% of all parking spaces, or two spaces, whichever is greater, shall be designated for electric vehicle charging infrastructure."
+  },
+  {
+    id: "pi-001",
+    source: "Public Improvement Standards",
+    section: "Chapter 3 — Stormwater Management",
+    page: 41,
+    text: "All development disturbing 5,000 square feet or more of impervious surface must submit a Stormwater Management Plan (SWMP) for City review prior to building permit issuance. Post-development peak flows shall not exceed pre-development rates for the 2-year, 10-year, and 100-year storm events. Low-impact development (LID) techniques including bioswales, permeable paving, and rain gardens are encouraged and may reduce required detention volume by up to 20%."
+  },
+  {
+    id: "pi-002",
+    source: "Public Improvement Standards",
+    section: "Chapter 5 — Streetscape",
+    page: 68,
+    text: "Street trees shall be planted at a maximum spacing of 30 feet on center within the public right-of-way tree lawn. Approved species include Honeylocust (Gleditsia triacanthos), Kentucky Coffeetree (Gymnocladus dioicus), and Bur Oak (Quercus macrocarpa). Tree pits shall be a minimum of 4 feet by 4 feet and backfilled with approved structural soil mix. Developer is responsible for tree installation and a 2-year establishment period maintenance."
+  },
+  {
+    id: "da-001",
+    source: "Development Agreement",
+    section: "§7 — Public Art Contribution",
+    page: 9,
+    text: "The Developer shall contribute 1% of total vertical construction cost, as certified by a licensed contractor at time of building permit, to the City's Public Art Fund or provide an approved public art installation of equivalent value on the project site. Site installations must be reviewed and approved by the Longmont Arts & Culture Council prior to installation. Cash contributions are due prior to certificate of occupancy."
+  },
+  {
+    id: "da-002",
+    source: "Development Agreement",
+    section: "§12 — Affordable Housing",
+    page: 16,
+    text: "A minimum of 12% of total residential units shall be designated as affordable at or below 80% Area Median Income (AMI). Of these, no fewer than half shall be affordable at or below 60% AMI. Affordable units shall be distributed throughout the development and shall not be concentrated in any single building or floor. Affordability covenants shall run with the land for a minimum of 40 years."
+  }
+];
+
+// ── Retrieval ───────────────────────────────────────────────────────────────
+// Simple TF-IDF-style cosine similarity retrieval.
+// REPLACE THIS FUNCTION to connect a real vector database.
+// The function must return an array of objects with: { doc, score }
+// where doc has: { source, section, page, text }
+
+const STOPWORDS = new Set(['the','a','an','is','are','was','were','be','been','being','have','has','had','do','does','did','will','would','could','should','may','might','shall','can','of','in','on','at','to','for','with','by','from','and','or','but','not','as','this','that','these','those','it','its','what','which','who','how','when','where','i','my','we','our','you','your','any','all','no','if','about','require','required','requirements','minimum','maximum','must','shall']);
+
+function tokenize(text) {
+  return text.toLowerCase().replace(/[^a-z0-9\s]/g,' ').split(/\s+/).filter(w => w.length > 2 && !STOPWORDS.has(w));
+}
+
+let _vocab = [], _docVecs = [];
+
+function buildIndex() {
+  const all = [];
+  DOCS.forEach(d => tokenize(d.text + ' ' + d.section + ' ' + d.source).forEach(t => { if (!all.includes(t)) all.push(t); }));
+  _vocab = all;
+  _docVecs = DOCS.map(d => vectorize(d.text + ' ' + d.section + ' ' + d.source));
+}
+
+function vectorize(text) {
+  const tokens = tokenize(text);
+  const v = new Float32Array(_vocab.length);
+  tokens.forEach(t => { const i = _vocab.indexOf(t); if (i >= 0) v[i]++; });
+  return v;
+}
+
+function cosineSim(a, b) {
+  let dot = 0, na = 0, nb = 0;
+  for (let i = 0; i < a.length; i++) { dot += a[i]*b[i]; na += a[i]*a[i]; nb += b[i]*b[i]; }
+  return dot / (Math.sqrt(na) * Math.sqrt(nb) || 1);
+}
+
+function retrieve(query, k = 3) {
+  if (!_vocab.length) buildIndex();
+  const qv = vectorize(query);
+  return DOCS
+    .map((doc, i) => ({ doc, score: cosineSim(qv, _docVecs[i]) }))
+    .sort((a, b) => b.score - a.score)
+    .slice(0, k)
+    .filter(r => r.score > 0.01);
+}
+
+// ── API key management ──────────────────────────────────────────────────────
+let apiKey = sessionStorage.getItem('lm_api_key') || '';
+
+function saveKey() {
+  const val = document.getElementById('key-input').value.trim();
+  if (!val.startsWith('sk-ant-') && !val.startsWith('sk-')) {
+    alert('That doesn\'t look like a valid Anthropic API key. It should start with sk-ant-');
+    return;
+  }
+  apiKey = val;
+  sessionStorage.setItem('lm_api_key', val);
+  document.getElementById('key-banner').style.display = 'none';
+  document.getElementById('api-badge').textContent = 'LIVE';
+  document.getElementById('api-badge').classList.add('live');
+}
+
+if (apiKey) {
+  document.getElementById('key-banner').style.display = 'none';
+  document.getElementById('key-input').value = apiKey;
+  document.getElementById('api-badge').textContent = 'LIVE';
+  document.getElementById('api-badge').classList.add('live');
+}
+
+// ── UI helpers ──────────────────────────────────────────────────────────────
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendQuestion(); }
+}
+
+function scrollBottom() {
+  const m = document.getElementById('messages');
+  m.scrollTop = m.scrollHeight;
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+function appendMsg(role, html) {
+  const msgs = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'msg ' + role;
+  div.innerHTML = html;
+  msgs.appendChild(div);
+  scrollBottom();
+  return div;
+}
+
+function ask(q) {
+  document.getElementById('q-input').value = q;
+  sendQuestion();
+}
+
+// ── Main Q&A handler ────────────────────────────────────────────────────────
+async function sendQuestion() {
+  const inp = document.getElementById('q-input');
+  const btn = document.getElementById('send-btn');
+  const q = inp.value.trim();
+  if (!q) return;
+
+  if (!apiKey) {
+    document.getElementById('key-banner').style.display = 'flex';
+    document.getElementById('key-input').focus();
+    return;
+  }
+
+  // Hide welcome card on first question
+  const welcome = document.getElementById('welcome');
+  if (welcome) welcome.remove();
+
+  inp.value = '';
+  inp.style.height = 'auto';
+  btn.disabled = true;
+
+  appendMsg('user', `<div class="bubble">${escapeHtml(q)}</div>`);
+
+  const thinking = appendMsg('assistant', `
+    <div class="thinking">
+      <div class="dots"><span></span><span></span><span></span></div>
+      Searching governing documents…
+    </div>`);
+
+  const hits = retrieve(q, 3);
+
+  const contextChunks = hits.map(h =>
+    `[SOURCE: ${h.doc.source} | SECTION: ${h.doc.section} | PAGE: ${h.doc.page}]\n${h.doc.text}`
+  ).join('\n\n---\n\n');
+
+  const systemPrompt = `You are a project guidance assistant for the 1st & Main development project in Longmont, Colorado, operated by the City of Longmont Development Services team.
+
+Answer questions strictly based on the document excerpts provided. Be concise, direct, and precise — this audience includes architects, engineers, contractors, and city staff who need accurate answers quickly.
+
+Rules:
+- Only answer from the provided excerpts. Never draw on outside knowledge.
+- If the excerpts do not contain enough information to answer, say clearly: "The indexed documents don't cover this. Please consult your project team or the full governing documents."
+- Do not explain that you are an AI or describe the retrieval process.
+- Keep answers to 2–4 sentences. Lead with the direct answer, then add any important qualifications.
+- Use precise numbers and terms from the source documents.`;
+
+  const userMsg = hits.length > 0
+    ? `Document excerpts:\n\n${contextChunks}\n\nQuestion: ${q}`
+    : `No relevant document excerpts were found for this question.\n\nQuestion: ${q}`;
+
+  let answer = '';
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': apiKey,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-calls': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: systemPrompt,
+        messages: [{ role: 'user', content: userMsg }]
+      })
+    });
+
+    if (!resp.ok) {
+      const err = await resp.json().catch(() => ({}));
+      if (resp.status === 401) throw new Error('Invalid API key. Please check and reconnect.');
+      throw new Error(err.error?.message || `API error ${resp.status}`);
+    }
+
+    const data = await resp.json();
+    answer = data.content?.find(b => b.type === 'text')?.text || 'Unable to retrieve an answer.';
+  } catch (e) {
+    answer = `Error: ${e.message}`;
+  }
+
+  thinking.remove();
+
+  let citationHtml = '';
+  if (hits.length > 0) {
+    citationHtml = '<div class="citations">';
+    hits.forEach(h => {
+      citationHtml += `
+        <div class="citation">
+          <div class="citation-source">${escapeHtml(h.doc.source)}</div>
+          <div class="citation-section">${escapeHtml(h.doc.section)}</div>
+          <div class="citation-text">${escapeHtml(h.doc.text)}</div>
+          <div class="citation-page">Page ${h.doc.page}</div>
+        </div>`;
+    });
+    citationHtml += '</div>';
+  } else {
+    citationHtml = `<div class="no-match">No matching sections found in the indexed documents. Try rephrasing, or consult your project team directly.</div>`;
+  }
+
+  appendMsg('assistant', `<div class="bubble">${escapeHtml(answer)}</div>${citationHtml}`);
+  btn.disabled = false;
+  inp.focus();
+}
+
+buildIndex();
+</script>
+</body>
+</html>
